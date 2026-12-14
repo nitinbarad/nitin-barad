@@ -24,16 +24,23 @@ function SplitTextWord({ label }) {
 export default function Header({ isHome = true }) {
   const [activeId, setActiveId] = useState('Hero-Section');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    if (!isHome) {
-      setActiveId('');
-      return;
-    }
-
-    const sectionIds = navLinks.map((n) => n.id);
     const handleScroll = () => {
-      const scrollY = window.scrollY + 220;
+      const y = window.scrollY;
+      setScrolled(y > 32);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+
+      if (!isHome) {
+        setActiveId('');
+        return;
+      }
+
+      const sectionIds = navLinks.map((n) => n.id);
+      const scrollY = y + 220;
       let current = 'Hero-Section';
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -51,7 +58,7 @@ export default function Header({ isHome = true }) {
 
   return (
     <>
-      <header className="main-header">
+      <header className={`main-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="container">
           <div className="header-main-box">
             <div className="header-logo-box">
@@ -114,6 +121,12 @@ export default function Header({ isHome = true }) {
               </button>
             </div>
           </div>
+        </div>
+        <div className="header-scroll-track" aria-hidden="true">
+          <div
+            className="header-scroll-progress"
+            style={{ width: `${scrollProgress}%` }}
+          />
         </div>
       </header>
 

@@ -61,11 +61,21 @@ export default function HomePage() {
                     {siteConfig.brandFirst}{' '}
                     <span className="hero-title-span">
                       {siteConfig.brandLast}
-                      <img
-                        src="/images/hero-wave.avif"
-                        alt=""
-                        className="hero-title-wave"
-                      />
+                      <svg
+                        viewBox="0 0 180 28"
+                        fill="none"
+                        className="hero-title-wave-svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M4 10C44 5 118 3 172 6C124 11 64 14 26 17C68 17 116 15 148 18C112 21 82 23 58 25"
+                          stroke="#C6FF2E"
+                          strokeWidth="3.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="hero-wave-path"
+                        />
+                      </svg>
                     </span>
                   </h1>
                 </div>
@@ -175,7 +185,7 @@ export default function HomePage() {
                 <div className="about-btn-box">
                   <PrimaryButton href="#Contact-Section" label="Download CV" />
                   <div className="about-work-text-box">
-                    <div className="theme-dot" />
+                    <div className="theme-dot is-pulsing" />
                     <p className="about-work-text">Available for freelance</p>
                   </div>
                 </div>
@@ -199,7 +209,7 @@ export default function HomePage() {
                   <div className="block-stroke-box">
                     <div className="block-stroke stroke" />
                   </div>
-                  <div className="progress-bar-inner">
+                  <div className="progress-bar-inner spotlight-surface">
                     <div className="bg overlay-bg" />
                     <h4 className="progress-title">My Expertise</h4>
                     {skills.map((skill, idx) => (
@@ -323,12 +333,21 @@ export default function HomePage() {
             </div>
 
             <div className="pricing-outer">
-              {pricingPlans.map((plan) => (
-                <div key={plan.name} className="pricing-block" data-animate="fade-in-up">
+              {pricingPlans.map((plan) => {
+                const isPopular = plan.name === 'Professional';
+                return (
+                <div
+                  key={plan.name}
+                  className={`pricing-block ${isPopular ? 'is-popular' : ''}`}
+                  data-animate="fade-in-up"
+                >
                   <div className="block-stroke-box">
                     <div className="block-stroke stroke" />
                   </div>
-                  <div className="pricing-inner">
+                  <div className="pricing-inner spotlight-surface">
+                    {isPopular && (
+                      <span className="pricing-popular-badge">Most Popular</span>
+                    )}
                     <div className="bg overlay-bg" />
                     <div className="pricing-upper-box">
                       <div className="pricing-title-box">
@@ -360,7 +379,8 @@ export default function HomePage() {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -400,7 +420,7 @@ export default function HomePage() {
                   <div className="block-stroke-box">
                     <div className="block-stroke stroke" />
                   </div>
-                  <div className="blog-inner">
+                  <div className="blog-inner spotlight-surface">
                     <div className="bg overlay-bg" />
                     <div className="blog-image-box">
                       <img src={post.image} alt={post.title} className="blog-image" />

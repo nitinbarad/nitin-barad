@@ -20,7 +20,7 @@ export function ServiceCardsList({ items = services }) {
           <div className="block-stroke-box">
             <div className="block-stroke stroke" />
           </div>
-          <div className="service-inner">
+          <div className="service-inner spotlight-surface">
             <div className="bg overlay-bg" />
             <div className="service-left-box">
               <div className="service-count">{service.number}</div>
@@ -104,14 +104,16 @@ export function FunFactsSection() {
               <div className="block-stroke-box">
                 <div className="block-stroke stroke" />
               </div>
-              <div className="counter-inner-box">
+              <div className="counter-inner-box spotlight-surface">
                 <div className="bg overlay-bg" />
                 <div className="counter-icon-box">
                   <img src={fact.icon} alt="" className="counter-icon" />
                 </div>
                 <div className="counter-wrap">
                   <div className="count-number-wrap">
-                    <div className="count-number">{fact.count}</div>
+                    <div className="count-number" data-count-target={fact.count}>
+                      {fact.count}
+                    </div>
                   </div>
                 </div>
                 <div className="counter-title-box">
@@ -151,7 +153,7 @@ export function ApproachSection() {
 
             <div className="process-grid">
               {approachSteps.map((step) => (
-                <div key={step.number} className="process-block">
+                <div key={step.number} className="process-block spotlight-surface">
                   <div className="bg overlay-bg" />
                   <div className="process-count">{step.number}</div>
                   <div className="process-content">

@@ -18,6 +18,16 @@ export default function SiteAnimations() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Subtle cursor spotlight across all spotlight-surface cards
+    const handlePointerMove = (e) => {
+      const card = e.target.closest?.('.spotlight-surface');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    };
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+
     const ctx = gsap.context(() => {
       // Hero initial entrance
       gsap.from('.hero-entrance', {
@@ -29,6 +39,22 @@ export default function SiteAnimations() {
         clearProps: 'transform,opacity',
       });
 
+      // Hero hand-drawn lime wave draw-in
+      const wavePath = document.querySelector('.hero-wave-path');
+      if (wavePath && typeof wavePath.getTotalLength === 'function') {
+        const len = wavePath.getTotalLength();
+        gsap.fromTo(
+          wavePath,
+          { strokeDasharray: len, strokeDashoffset: len },
+          {
+            strokeDashoffset: 0,
+            duration: 1.15,
+            delay: 0.35,
+            ease: 'power2.out',
+          }
+        );
+      }
+
       gsap.from('.hero-info-icon-box', {
         scale: 0.88,
         y: 20,
@@ -38,6 +64,18 @@ export default function SiteAnimations() {
         delay: 0.25,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
+        onComplete: () => {
+          // Gentle continuous studio float on floating stat cards
+          gsap.utils.toArray('.hero-info-icon-box').forEach((card, i) => {
+            gsap.to(card, {
+              y: i % 2 === 0 ? -7 : 7,
+              duration: 2.6 + i * 0.4,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut',
+            });
+          });
+        },
       });
 
       // Parallax images matching Webflow Instructions
@@ -83,6 +121,32 @@ export default function SiteAnimations() {
         });
       }
 
+      // Fun Facts animated count-up
+      gsap.utils.toArray('.count-number[data-count-target]').forEach((el) => {
+        const raw = el.getAttribute('data-count-target') || '';
+        const match = raw.match(/^(\d+)(.*)$/);
+        if (!match) return;
+        const endVal = parseInt(match[1], 10);
+        const suffix = match[2] || '';
+        const counter = { val: 0 };
+        gsap.to(counter, {
+          val: endVal,
+          duration: 1.4,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 92%',
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = `${Math.round(counter.val)}${suffix}`;
+          },
+          onComplete: () => {
+            el.textContent = raw;
+          },
+        });
+      });
+
       // Watch Video expanding center box width (36vw -> 56vw) matching Webflow IX3
       const collageTrigger = document.querySelector('.funfact-trigger');
       const centerBox = document.querySelector('.funfact-center-box.large-image');
@@ -125,7 +189,7 @@ export default function SiteAnimations() {
         }
       }
 
-      // General fade-in-up elements (trigger reliably and never leave visible items hidden)
+      // General fade-in-up elements
       gsap.utils.toArray('[data-animate="fade-in-up"]').forEach((el) => {
         gsap.from(el, {
           y: 26,
@@ -165,6 +229,7 @@ export default function SiteAnimations() {
     });
 
     return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();

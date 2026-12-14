@@ -78,7 +78,7 @@ export default function ContactForm({ sectionId = 'Contact-Section' }) {
             <div className="block-stroke-box">
               <div className="block-stroke stroke" />
             </div>
-            <div className="contact-form-box">
+            <div className="contact-form-box spotlight-surface">
               <div className="bg overlay-bg" />
               <div className="contact-form-inner">
                 <h3 className="contact-title">Send me a message</h3>
@@ -88,9 +88,25 @@ export default function ContactForm({ sectionId = 'Contact-Section' }) {
 
                 {submitted ? (
                   <div className="form-success">
-                    <p className="success-text">
+                    <p className="success-text" style={{ marginBottom: '16px' }}>
                       Thank you! Your message has been received and I will reply shortly.
                     </p>
+                    <button
+                      type="button"
+                      className="contact-button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setFormState({
+                          name: '',
+                          email: '',
+                          phone: '',
+                          service: '',
+                          message: '',
+                        });
+                      }}
+                    >
+                      Send Another Message
+                    </button>
                   </div>
                 ) : (
                   <form className="contact-form-block" onSubmit={handleSubmit}>

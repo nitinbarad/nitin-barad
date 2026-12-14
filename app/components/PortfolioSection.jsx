@@ -51,7 +51,7 @@ export default function PortfolioSection() {
               <div className="block-stroke-box">
                 <div className="block-stroke stroke" />
               </div>
-              <div className="work-inner">
+              <div className="work-inner spotlight-surface">
                 <div className="bg overlay-bg" />
                 <div className="work-image-box">
                   <img
@@ -59,9 +59,15 @@ export default function PortfolioSection() {
                     alt={project.title}
                     className="work-image"
                   />
+                  <span className="work-hover-pill" aria-hidden="true">
+                    View Case Study ↗
+                  </span>
                 </div>
                 <div className="work-content">
-                  <h4 className="work-title">{project.title}</h4>
+                  <div className="work-meta-row">
+                    <h4 className="work-title">{project.title}</h4>
+                    <span className="work-year-tag">{project.industry}</span>
+                  </div>
                   <p className="work-text">{project.tagline}</p>
                 </div>
               </div>
