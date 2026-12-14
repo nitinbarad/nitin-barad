@@ -5,6 +5,7 @@ import PrimaryButton from './components/PrimaryButton';
 import SiteAnimations from './components/SiteAnimations';
 import VideoShowcase from './components/VideoShowcase';
 import PortfolioSection from './components/PortfolioSection';
+import PricingSection from './components/PricingSection';
 import FaqSection from './components/FaqSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import ContactForm from './components/ContactForm';
@@ -28,7 +29,6 @@ import {
 import {
   blogs,
   clientLogos,
-  pricingPlans,
   siteConfig,
   skills,
   topMarqueeItems,
@@ -122,14 +122,14 @@ export default function HomePage() {
 
                   <div className="hero-info-icon-box _02">
                     <BriefcaseIcon className="hero-info-icon" />
-                    <h4 className="hero-info-title">8+</h4>
+                    <h4 className="hero-info-title">5+</h4>
                     <p className="hero-info-text">Years of Experience</p>
                   </div>
 
                   <div className="hero-info-icon-box _03">
                     <BoltFilledIcon className="hero-info-icon" />
-                    <h4 className="hero-info-title small">Webflow Expert</h4>
-                    <p className="hero-info-text">Built to perform</p>
+                    <h4 className="hero-info-title small">Full-Stack Expert</h4>
+                    <p className="hero-info-text">React · Next · WP · Angular</p>
                   </div>
                 </div>
               </div>
@@ -175,10 +175,10 @@ export default function HomePage() {
                     experiences.
                   </h2>
                   <p className="section-text">
-                    Skilled in HTML, CSS, JavaScript, and Webflow, I create fast,
-                    scalable, and visually refined websites that combine clean design with
-                    seamless functionality. My focus is on building digital experiences
-                    that not only look exceptional but also deliver real business value.
+                    Skilled in React, Next.js, Angular, WordPress, HTML, CSS, and
+                    JavaScript, I build fast, scalable websites and custom web
+                    applications that combine clean design with seamless functionality—delivering
+                    real business value.
                   </p>
                 </div>
 
@@ -313,77 +313,7 @@ export default function HomePage() {
         <CtaSection />
 
         {/* 12. Pricing Section */}
-        <section id="Pricing-Section" className="section border-top">
-          <div className="bg bg-six" />
-          <div className="container">
-            <div className="sectitle-wrap" data-animate="fade-in-up">
-              <div className="section-title-box mb-zero">
-                <h2 className="section-title">
-                  Simple pricing,
-                  <span className="section-title-br">
-                    <span className="colored">exceptional</span> results.
-                  </span>
-                </h2>
-              </div>
-              <p className="section-text two">
-                Choose the perfect plan for your project. Every plan is designed to
-                deliver thoughtful design, clean development, and a seamless experience
-                from start to finish.
-              </p>
-            </div>
-
-            <div className="pricing-outer">
-              {pricingPlans.map((plan) => {
-                const isPopular = plan.name === 'Professional';
-                return (
-                <div
-                  key={plan.name}
-                  className={`pricing-block ${isPopular ? 'is-popular' : ''}`}
-                  data-animate="fade-in-up"
-                >
-                  <div className="block-stroke-box">
-                    <div className="block-stroke stroke" />
-                  </div>
-                  <div className="pricing-inner spotlight-surface">
-                    {isPopular && (
-                      <span className="pricing-popular-badge">Most Popular</span>
-                    )}
-                    <div className="bg overlay-bg" />
-                    <div className="pricing-upper-box">
-                      <div className="pricing-title-box">
-                        <div className="pricing-icon">
-                          <img src={plan.icon} alt="" className="pricing-icon-img" />
-                        </div>
-                        <h3 className="pricing-title">{plan.name}</h3>
-                        <p className="pricing-text">{plan.subtitle}</p>
-                      </div>
-                      <div className="pricing-price-wrap">
-                        <div className="pricing-price">{plan.price}</div>
-                        <div className="month">{plan.period}</div>
-                      </div>
-                    </div>
-
-                    <div className="pricing-list-box">
-                      {plan.features.map((feat) => (
-                        <div key={feat} className="pricing-list">
-                          <span className="pricing-list-icon">
-                            <StarFourIcon />
-                          </span>
-                          <p className="pricing-list-text">{feat}</p>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="pricing-btn-box">
-                      <PrimaryButton href="/contact-us" label="Get Started" />
-                    </div>
-                  </div>
-                </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        <PricingSection />
 
         {/* 13. FAQs Section */}
         <FaqSection />

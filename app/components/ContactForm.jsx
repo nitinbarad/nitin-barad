@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { siteConfig } from '../data/siteData';
 
 export default function ContactForm({ sectionId = 'Contact-Section' }) {
@@ -12,6 +12,32 @@ export default function ContactForm({ sectionId = 'Contact-Section' }) {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get('service');
+    const planParam = params.get('plan');
+    const stackParam = params.get('stack');
+    const timelineParam = params.get('timeline');
+
+    if (!serviceParam && !planParam && !stackParam) return;
+
+    const prefilledLines = [];
+    if (planParam) prefilledLines.push(`Plan: ${planParam}`);
+    if (stackParam) prefilledLines.push(`Custom Modules: ${stackParam}`);
+    if (timelineParam) prefilledLines.push(`Target Timeline: ${timelineParam}`);
+
+    setFormState((prev) => ({
+      ...prev,
+      service: serviceParam || prev.service,
+      message:
+        prev.message ||
+        (prefilledLines.length > 0
+          ? `${prefilledLines.join('\n')}\n\nProject details: `
+          : ''),
+    }));
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -157,11 +183,23 @@ export default function ContactForm({ sectionId = 'Contact-Section' }) {
                           setFormState((s) => ({ ...s, service: e.target.value }))
                         }
                       >
-                        <option value="">Select one...</option>
-                        <option value="Website Design">Website Design</option>
-                        <option value="Webflow Development">Webflow Development</option>
-                        <option value="Figma to Webflow">Figma to Webflow</option>
-                        <option value="Landing Page">Landing Page</option>
+                        <option value="">Select service...</option>
+                        <option value="Custom Web Application">
+                          Custom Web Application
+                        </option>
+                        <option value="Custom Web App (React / Next.js)">
+                          Custom Web App (React / Next.js)
+                        </option>
+                        <option value="Angular Application">Angular Application</option>
+                        <option value="WordPress / WooCommerce Website">
+                          WordPress / WooCommerce Website
+                        </option>
+                        <option value="UI/UX & Website Design">
+                          UI/UX &amp; Website Design
+                        </option>
+                        <option value="Speed & SEO Optimization">
+                          Speed &amp; SEO Optimization
+                        </option>
                         <option value="Other">Other</option>
                       </select>
                     </div>

@@ -1252,7 +1252,7 @@ ul {
 
 .parallax-image {
   width: 100%;
-  height: 120%;
+  height: 112%;
   object-fit: cover;
   display: block;
 }
@@ -1636,8 +1636,9 @@ ul {
 
 .service-image {
   object-fit: cover;
+  object-position: center;
   width: 100%;
-  height: 120%;
+  height: 112%;
 }
 
 .service-right-box {
@@ -2524,8 +2525,8 @@ ul {
   align-items: flex-start;
   flex-direction: column;
   margin-bottom: 24px;
-  padding-left: 94px;
-  min-height: 72px;
+  padding-left: 76px;
+  min-height: 60px;
   position: relative;
   display: flex;
 }
@@ -2535,8 +2536,8 @@ ul {
   border-radius: 50%;
   justify-content: center;
   align-items: center;
-  width: 72px;
-  height: 72px;
+  width: 60px;
+  height: 60px;
   display: flex;
   position: absolute;
   top: 0;
@@ -2544,13 +2545,14 @@ ul {
 }
 
 .pricing-icon-img {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
 }
 
 .pricing-title {
-  font-size: var(--_font-size---h3);
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.15;
   margin-bottom: 6px;
 }
 
@@ -2563,19 +2565,20 @@ ul {
   width: 100%;
   padding-top: var(--_layout---spacing--xxsmall);
   padding-bottom: var(--_layout---spacing--xxsmall);
-  grid-column-gap: 6px;
+  grid-column-gap: 8px;
   border-top: 1px solid var(--border-secondary);
   border-bottom: 1px solid var(--border-secondary);
   justify-content: flex-start;
-  align-items: flex-end;
+  align-items: baseline;
   margin-top: 24px;
   margin-bottom: 24px;
   display: flex;
+  flex-wrap: wrap;
 }
 
 .pricing-price {
   font-family: var(--_font-family---primary-font);
-  font-size: var(--_font-size---h1);
+  font-size: clamp(36px, 3vw, 48px);
   line-height: var(--_line-height---medium);
   font-weight: var(--_font-weight---regular);
 }
@@ -2583,8 +2586,103 @@ ul {
 .month {
   opacity: 0.8;
   color: var(--text-secondary);
-  font-size: var(--_font-size---small-paragraph);
-  padding-bottom: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  padding-bottom: 4px;
+}
+
+/* Custom Application Full-Width Pricing Card */
+.pricing-block.is-custom {
+  grid-column: 1 / -1;
+  border-color: rgba(198, 255, 46, 0.38);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), 0 0 36px rgba(198, 255, 46, 0.06);
+}
+
+.pricing-block.is-custom .pricing-popular-badge.is-custom-badge {
+  background-color: rgba(198, 255, 46, 0.14);
+  color: var(--brand-primary);
+  border: 1px solid rgba(198, 255, 46, 0.5);
+}
+
+.pricing-custom-grid {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.pricing-custom-left .pricing-title-box {
+  margin-top: 10px;
+}
+
+.pricing-custom-field {
+  margin-top: 18px;
+}
+
+.pricing-custom-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.pricing-custom-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pricing-scope-pill {
+  border: 1px solid var(--border-secondary);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pricing-scope-pill:hover {
+  border-color: rgba(198, 255, 46, 0.45);
+  color: var(--text-primary);
+}
+
+.pricing-scope-pill.is-active {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.pricing-custom-right {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--_border-radius---primary-radius);
+  padding: 28px;
+  margin-top: 18px;
+}
+
+.pricing-custom-includes {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand-primary);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.pricing-custom-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 4px;
 }
 
 .pricing-list-box {
@@ -2986,6 +3084,7 @@ ul {
   padding: 1px;
   position: relative;
   overflow: hidden;
+  align-self: start;
 }
 
 .contact-form-box {
@@ -3251,6 +3350,21 @@ ul {
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--border-primary);
+}
+
+.service-image-box,
+.blog-detail-image-box:not(._2) {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+}
+
+.blog-detail-image:not(._2),
+.project-image {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  display: block;
 }
 
 .service-rich-text h3,
@@ -3533,6 +3647,13 @@ ul {
   .pricing-outer {
     grid-template-columns: 1fr 1fr;
   }
+  .pricing-custom-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pricing-custom-right {
+    margin-top: 0;
+  }
   .process-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -3588,8 +3709,15 @@ ul {
   .blog-cms,
   .review-marquee,
   .pricing-outer,
+  .pricing-custom-features,
   .process-grid {
     grid-template-columns: 1fr;
+  }
+  .pricing-custom-left .pricing-title-box {
+    margin-top: 26px;
+  }
+  .pricing-custom-right {
+    padding: 20px;
   }
   .funfact-outer-wrapper {
     height: auto;

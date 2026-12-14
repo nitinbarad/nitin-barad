@@ -1,9 +1,9 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Nitin Barad - Creative Web Designer & Developer',
+  title: 'Nitin Barad - Full-Stack Web & App Developer',
   description:
-    'Passionate web developer with 8+ years of experience, crafting engaging digital experiences using HTML, CSS, JavaScript, and Webflow.',
+    'Passionate full-stack developer with 5+ years of experience building WordPress, React, Next.js, Angular, and custom web applications.',
   icons: {
     icon: '/images/fav.svg',
   },

@@ -50,7 +50,7 @@ export default async function ProjectDetailPage({ params }) {
               <div className="project-info-grid">
                 <div className="project-info-item">
                   <p className="service">Service:</p>
-                  <p className="web-text">{project.tagline}</p>
+                  <p className="web-text">{project.serviceType || 'Custom Web Development'}</p>
                 </div>
                 <div className="project-info-item">
                   <p className="service">Industry:</p>
@@ -78,71 +78,28 @@ export default async function ProjectDetailPage({ params }) {
                 src={project.image}
                 alt={project.title}
                 className="project-image parallax-image"
-                style={{ width: '100%', objectFit: 'cover' }}
               />
             </div>
 
             <div className="project-rich-text">
               <h3>Project Overview</h3>
-              <p>
-                This project was created to deliver a modern, purposeful digital experience
-                that combines strong visual design with intuitive functionality. The goal
-                was to create a website that communicates the brand clearly while giving
-                visitors a smooth and engaging experience across every device.
-              </p>
-              <p>
-                From the initial concept to the final implementation, every part of the
-                project was carefully considered to create a consistent experience that
-                feels polished, responsive, and aligned with the project&apos;s objectives.
-              </p>
+              <p>{project.overview}</p>
 
               <h3>The Challenge</h3>
-              <p>
-                The project required more than simply creating an attractive interface.
-                The website needed to communicate the brand&apos;s personality, organize
-                information clearly, and guide visitors naturally through the experience.
-              </p>
+              <p>{project.challenge}</p>
 
-              <h3>The Approach</h3>
-              <p>
-                I started by understanding the project&apos;s goals, target audience, content
-                requirements, and overall visual direction. This helped establish a clear
-                foundation for both the design and development process.
-              </p>
+              <h3>Architecture &amp; Approach</h3>
+              <p>{project.approach}</p>
 
-              <h3>Design &amp; Experience</h3>
-              <p>
-                The interface focuses on creating a strong first impression while keeping
-                navigation simple and intuitive. Responsive behavior was considered
-                throughout so the layout adapts naturally across desktop, tablet, and
-                mobile screen sizes.
-              </p>
-
-              <h3>Development</h3>
-              <p>
-                Once the design direction was established, the website was developed using
-                a clean and scalable structure. Components, layouts, interactions, and
-                responsive behavior were carefully implemented to maintain consistency.
-              </p>
-
-              <h3>Key Features</h3>
+              <h3>Key Deliverables</h3>
               <ul>
-                <li>Responsive design across all screen sizes</li>
-                <li>Clear and intuitive navigation</li>
-                <li>Custom visual direction</li>
-                <li>Structured content sections</li>
-                <li>Interactive UI elements</li>
-                <li>Smooth animations and transitions</li>
-                <li>Optimized imagery and media</li>
-                <li>SEO-friendly foundations</li>
+                {(project.features || []).map((feat) => (
+                  <li key={feat}>{feat}</li>
+                ))}
               </ul>
 
               <h3>The Result</h3>
-              <p>
-                The final result is a polished digital experience that brings together the
-                project&apos;s visual identity, content, and functionality in one cohesive
-                website.
-              </p>
+              <p>{project.result}</p>
             </div>
           </div>
         </section>
@@ -169,13 +126,19 @@ export default async function ProjectDetailPage({ params }) {
                   <div className="block-stroke-box">
                     <div className="block-stroke stroke" />
                   </div>
-                  <div className="work-inner">
+                  <div className="work-inner spotlight-surface">
                     <div className="bg overlay-bg" />
                     <div className="work-image-box">
                       <img src={item.image} alt={item.title} className="work-image" />
+                      <span className="work-hover-pill" aria-hidden="true">
+                        View Case Study ↗
+                      </span>
                     </div>
                     <div className="work-content">
-                      <h4 className="work-title">{item.title}</h4>
+                      <div className="work-meta-row">
+                        <h4 className="work-title">{item.title}</h4>
+                        <span className="work-year-tag">{item.industry}</span>
+                      </div>
                       <p className="work-text">{item.tagline}</p>
                     </div>
                   </div>

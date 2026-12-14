@@ -86,7 +86,7 @@ export default function SiteAnimations() {
           image,
           { yPercent: -10 },
           {
-            yPercent: 10,
+            yPercent: -1,
             ease: 'none',
             scrollTrigger: {
               trigger: wrap,

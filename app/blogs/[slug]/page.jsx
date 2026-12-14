@@ -42,57 +42,41 @@ export default async function BlogDetailPage({ params }) {
                 src={post.image}
                 alt={post.title}
                 className="blog-detail-image parallax-image"
-                style={{ width: '100%', maxHeight: '520px', objectFit: 'cover' }}
               />
             </div>
 
             <div className="blog-rich-text">
-              <h3>Crafting Digital Experiences That Resonate</h3>
-              <p>
-                Great web design goes far beyond surface-level visuals. It is about
-                guiding users naturally through clear typography, balanced spacing, and
-                thoughtful motion that reinforces your message at every scroll milestone.
-              </p>
+              <h3>{post.details?.leadHeading || 'Engineering Modern Digital Products'}</h3>
+              <p>{post.details?.leadParagraph}</p>
 
-              <h3>Clarity, Hierarchy &amp; Rhythm</h3>
-              <p>
-                When visitors arrive on a page, they evaluate trust and polish within
-                seconds. Strong contrast between pure black backgrounds, warm neutral
-                copy, and focused lime-green highlights keeps attention anchored on key
-                actions without overwhelming the interface.
-              </p>
+              <h3>{post.details?.midHeading || 'Architecture, Speed & Usability'}</h3>
+              <p>{post.details?.midParagraph}</p>
 
               <div className="blog-detail-image-box _2">
-                <img src="/images/blog-inline-1.avif" alt="Design workspace" className="blog-detail-image _2" />
-                <img src="/images/blog-inline-2.avif" alt="UI structure" className="blog-detail-image _2" />
+                <img src="/images/service-webapps.jpg" alt="Custom web application UI" className="blog-detail-image _2" />
+                <img src="/images/service-optimization.jpg" alt="Core Web Vitals speed optimization" className="blog-detail-image _2" />
               </div>
 
               <div className="blog-author-box">
                 <QuoteDoubleIcon className="blog-quote-icon" />
                 <p className="blog-author-text">
-                  From start to finish, the process was smooth and professional. Every
-                  detail was carefully handled, and the final website exceeded my
-                  expectations. The creativity and technical skills truly stand out.
+                  {post.details?.quote ||
+                    'Clean engineering and intentional UI/UX design work together—when architecture is solid, every interaction feels effortless and conversion follows naturally.'}
                 </p>
                 <p className="colored" style={{ marginBottom: 0 }}>
-                  Pau Víctor
+                  Nitin Barad
                 </p>
               </div>
 
-              <h3>Practical Guidelines to Follow</h3>
+              <h3>Key Takeaways</h3>
               <ul>
-                <li>Establish clear visual hierarchy before adding micro-interactions</li>
-                <li>Keep body typography legible with generous 160% line height</li>
-                <li>Use consistent spacing tokens across desktop and mobile viewports</li>
-                <li>Pair smooth scroll choreography with fast, lightweight assets</li>
+                {(post.details?.bullets || []).map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
               </ul>
 
               <h3>Final Thoughts</h3>
-              <p>
-                By uniting intentional design systems with clean front-end engineering,
-                every page becomes faster, easier to navigate, and far more memorable for
-                your audience.
-              </p>
+              <p>{post.details?.closingParagraph}</p>
             </div>
           </div>
         </section>
@@ -120,7 +104,7 @@ export default async function BlogDetailPage({ params }) {
                   <div className="block-stroke-box">
                     <div className="block-stroke stroke" />
                   </div>
-                  <div className="blog-inner">
+                  <div className="blog-inner spotlight-surface">
                     <div className="bg overlay-bg" />
                     <div className="blog-image-box">
                       <img src={item.image} alt={item.title} className="blog-image" />

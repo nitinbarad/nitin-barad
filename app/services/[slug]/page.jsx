@@ -55,7 +55,6 @@ export default async function ServiceDetailPage({ params }) {
                 src={service.image}
                 alt={service.title}
                 className="service-image parallax-image"
-                style={{ width: '100%', maxHeight: '520px', objectFit: 'cover' }}
               />
             </div>
 
