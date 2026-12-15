@@ -36,6 +36,22 @@ jobs:
           };
           EOF
           npm run build
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          base_path = os.environ["PAGES_BASE_PATH"]
+          asset_path = re.compile(r"(?<![A-Za-z0-9_./-])/images/")
+          if base_path:
+              for path in Path("out").rglob("*"):
+                  if path.suffix not in {".html", ".js", ".css", ".txt", ".rsc"}:
+                      continue
+                  original = path.read_text(encoding="utf-8")
+                  updated = asset_path.sub(base_path + "/images/", original)
+                  if updated != original:
+                      path.write_text(updated, encoding="utf-8")
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
