@@ -1097,6 +1097,7 @@ ul {
 
 .hero-image {
   z-index: 2;
+  object-position: center 12%;
   border-radius: var(--_border-radius---primary-radius);
   object-fit: cover;
   width: 100%;
@@ -1320,6 +1321,7 @@ ul {
 
 .about-image {
   z-index: 3;
+  object-position: center 14%;
   border-radius: var(--_border-radius---primary-radius);
   object-fit: cover;
   width: 100%;
