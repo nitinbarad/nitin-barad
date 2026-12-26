@@ -1,3 +1,5 @@
+const contactEmail = 'nitinbarad.dev@gmail.com';
+
 export const siteConfig = {
   brandFirst: 'Nitin',
   brandLast: 'Barad',
@@ -6,12 +8,12 @@ export const siteConfig = {
   heroIntro: "Hello — I'm",
   heroDescription:
     'I design and build modern, high-performing websites and custom web applications using React, Next.js, Angular, and WordPress.',
-  email: 'infomail@mail.com',
-  faqEmail: 'hello@nitinbarad.com',
-  phone: '+1800 698 6984',
-  phoneHref: 'tel:+18006986984',
-  location: '92 Bowery St, New York',
-  instagramUrl: 'https://instagram.com/',
+  email: contactEmail,
+  faqEmail: contactEmail,
+  phone: '+91 91061 61625',
+  phoneHref: 'tel:+919106161625',
+  location: 'Ahmedabad, India',
+  instagramUrl: 'https://www.instagram.com/nitin_barad_369/',
   videoUrl: 'https://www.youtube.com/embed/-t-Um5td6Ic?autoplay=1',
   cvUrl: '#Contact-Section',
 };
